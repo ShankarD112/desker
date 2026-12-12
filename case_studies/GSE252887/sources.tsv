@@ -1,0 +1,7 @@
+file	bytes	sha256	url
+GSE252887_family.soft.gz	4763	81fd0bde0bb07c31fb78ad2f3e2c719eb6bf939424f487fa25c90b11e69ee506	https://ftp.ncbi.nlm.nih.gov/geo/series/GSE252nnn/GSE252887/soft/GSE252887_family.soft.gz
+GSE252887_DEGAllHSvsControl.csv.gz	1035524	cc6d5b56643d966112106c3fb15b52229068298c182ea364ba2797595b6f013e	https://ftp.ncbi.nlm.nih.gov/geo/series/GSE252nnn/GSE252887/suppl/GSE252887_DEGAllHSvsControl.csv.gz
+GSE252887_DEGBrainHSvsControl.csv.gz	1014387	ad496cb87883379f674da4250b16342f852ef20133a998b42f4dff064c2fa194	https://ftp.ncbi.nlm.nih.gov/geo/series/GSE252nnn/GSE252887/suppl/GSE252887_DEGBrainHSvsControl.csv.gz
+GSE252887_DEGLiverHSvsControl.csv.gz	886194	902cc65f4ff1e512a2691a7ceeed3482cde05316b7bfc4ee0fc958a13c8be4c8	https://ftp.ncbi.nlm.nih.gov/geo/series/GSE252nnn/GSE252887/suppl/GSE252887_DEGLiverHSvsControl.csv.gz
+GSE252887_Processed_merged_all.txt.gz	457456	638d2682191f7f2bd2d375500049f2aaae339fa43b4b3390de33ed023a7e33f5	https://ftp.ncbi.nlm.nih.gov/geo/series/GSE252nnn/GSE252887/suppl/GSE252887_Processed_merged_all.txt.gz
+runs.tsv	5029	4a30a27ff7a080275429a1ee6bcc165109badf9af752e71d7e60127b456d94d6	https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA1062909&result=read_run&fields=library_name,experiment_alias,sample_alias,study_accession,sample_accession,secondary_sample_accession,experiment_accession,run_accession,library_layout,library_strategy,library_selection,instrument_model,read_count,base_count,fastq_ftp,fastq_md5,fastq_bytes&format=tsv
