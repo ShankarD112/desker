@@ -1,0 +1,7 @@
+geo_accession,gsm_accession,tissue,condition,replicate
+GSE252887,GSM8009830,brain,control,1
+GSE252887,GSM8009831,brain,control,2
+GSE252887,GSM8009832,brain,control,3
+GSE252887,GSM8009833,brain,heat_stress,1
+GSE252887,GSM8009834,brain,heat_stress,2
+GSE252887,GSM8009835,brain,heat_stress,3
