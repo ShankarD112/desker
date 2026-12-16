@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Desker | Bulk RNA-seq</title>
+<style>
+body{margin:2rem auto;max-width:74rem;padding:0 1rem;color:#18233d;background:#f6f8fe;font:1rem/1.55 system-ui}
+article,section{background:white;border:1px solid #ced7ec;border-radius:12px;padding:1rem;margin:1rem 0}
+a{color:#294bd4} pre{white-space:pre-wrap;overflow-wrap:anywhere} li{overflow-wrap:anywhere}
+</style>
+<a href="../index.html">← Desker home</a>
+<h1>Bulk RNA-seq run evidence</h1>
+<p>A local nf-core/rnaseq workflow: FASTQs → read QC → STAR alignment and Salmon quantification → gene counts and MultiQC. No differential expression is performed here.</p>
+<article>
+<p>Start the run in your terminal (see the <a href="README.md">run instructions</a>). Open its <code>run.json</code> to inspect the captured state. To refresh after the terminal run changes state, reselect the file.</p>
+<label for="manifest">Open a local run manifest:</label>
+<input id="manifest" type="file" accept=".json,application/json">
+<p id="state" role="status">No run loaded.</p>
+</article>
+<div id="detail"></div>
+<script>
+const byId=(id)=>document.getElementById(id);
+function append(tag, text, parent) {
+  const el=document.createElement(tag);
+  el.textContent=text;
+  parent.append(el);
+  return el;
+}
+function section(title) {
+  const s=append('section','',byId('detail'));
+  append('h2',title,s);
+  return s;
+}
+function artifactList(items,s) {
+  const ul=append('ul','',s);
+  for(const f of items||[]) append('li',f.path+' | '+f.bytes+' bytes | SHA-256 '+f.sha256,ul);
+}
+byId('manifest').addEventListener('click',event=>{ event.target.value=''; });
+byId('manifest').addEventListener('change',async(event)=>{
+  const f=event.target.files[0]; if (!f) return;
+  byId('detail').replaceChildren();
+  try {
+    if(f.size>20*1024*1024) throw Error('Manifest is too large.');
+    const r=JSON.parse(await f.text());
+    const statuses=['preparing','running','failed','completed'];
+    if (r.schema!=='desker.rnaseq/1'||r.pipeline!=='nf-core/rnaseq'||!statuses.includes(r.status)) throw Error('Not a recognized bulk RNA-seq manifest.');
+    const inputs=Array.isArray(r.inputs)?r.inputs:[];
+    if (r.status==='completed'&&(r.exit_code!==0||!r.outputs?.counts?.length||!r.outputs?.qc?.length||!r.outputs?.alignment?.length||!r.outputs?.trace?.length||!inputs.length)) throw Error('Completion evidence is incomplete.');
+    byId('state').textContent='Recorded status: '+r.status+' · '+r.run_id+' · '+r.dataset;
+    if(r.error) append('pre',r.error,section('Failure'));
+    if(r.samples) append('p',r.samples.join(', '),section('Samples'));
+    artifactList(inputs,section('Input files'));
+    const run=section('Pipeline execution');
+    append('p',r.pipeline+' '+r.revision+' · '+r.runtime+' · exit '+(r.exit_code??'pending'),run);
+    append('pre',JSON.stringify({started:r.started_at,ended:r.ended_at,argv:r.argv,versions:r.versions},null,2),run);
+    if(r.outputs) {
+      const s=section('Result files');
+      append('p','Gene rows: '+r.genes+'. Paths are printed, not fetched. The viewer displays the manifest’s recorded hashes; it does not independently verify the files.',s);
+      for(const [name,items] of Object.entries(r.outputs)) {append('h3',name,s);artifactList(items,s);}
+    }
+  } catch(err) {
+    byId('detail').replaceChildren();
+    byId('state').textContent='Could not open run: '+err.message;
+  }
+});
+</script>
+</html>
